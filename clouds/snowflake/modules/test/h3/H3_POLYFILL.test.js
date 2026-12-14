@@ -294,6 +294,27 @@ describe('H3_POLYFILL for POLYGON Geographies over 180 degrees wide', () => {
     });
 });
 
+describe('H3_POLYFILL in CENTER mode returns the same cells as H3_POLYGON_TO_CELLS_STRINGS for polygons narrower than 180 degrees', () => {
+    test.each([
+        ['spain', polygonsWkt.spain, 6],
+        ['africa', polygonsWkt.africa, 3],
+        ['canaryIslands', multiPolygonsWkt.canaryIslands, 7],
+        ['southAmericanCountries', multiPolygonsWkt.southAmericanCountries, 5]
+    ])('%s at resolution %i', async (name, wkt, resolution) => {
+        const query = `
+            WITH g AS (SELECT TO_GEOGRAPHY('${wkt}') AS geog)
+            SELECT
+                ARRAY_SORT(H3_POLYFILL(geog, ${resolution})) = ARRAY_SORT(H3_POLYGON_TO_CELLS_STRINGS(geog, ${resolution})) AS default_matches,
+                ARRAY_SORT(H3_POLYFILL(geog, ${resolution}, 'center')) = ARRAY_SORT(H3_POLYGON_TO_CELLS_STRINGS(geog, ${resolution})) AS center_matches
+            FROM g`;
+        const rows = await runQuery(query);
+        expect(rows[0]).toEqual({
+            DEFAULT_MATCHES: true,
+            CENTER_MATCHES: true
+        });
+    });
+});
+
 describe('H3_POLYFILL called with a H3 cell boundary/polygon in CENTER mode at the same resolution should return only that cell ID', () => {
 
     test.each([
