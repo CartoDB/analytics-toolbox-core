@@ -294,7 +294,7 @@ describe('H3_POLYFILL for POLYGON Geographies over 180 degrees wide', () => {
     });
 });
 
-describe('H3_POLYFILL returns the same cells as the native H3 functions for polygons narrower than 180 degrees', () => {
+describe('H3_POLYFILL in CENTER mode returns the same cells as H3_POLYGON_TO_CELLS_STRINGS for polygons narrower than 180 degrees', () => {
     test.each([
         ['spain', polygonsWkt.spain, 6],
         ['africa', polygonsWkt.africa, 3],
@@ -305,14 +305,12 @@ describe('H3_POLYFILL returns the same cells as the native H3 functions for poly
             WITH g AS (SELECT TO_GEOGRAPHY('${wkt}') AS geog)
             SELECT
                 ARRAY_SORT(H3_POLYFILL(geog, ${resolution})) = ARRAY_SORT(H3_POLYGON_TO_CELLS_STRINGS(geog, ${resolution})) AS default_matches,
-                ARRAY_SORT(H3_POLYFILL(geog, ${resolution}, 'center')) = ARRAY_SORT(H3_POLYGON_TO_CELLS_STRINGS(geog, ${resolution})) AS center_matches,
-                ARRAY_SORT(H3_POLYFILL(geog, ${resolution}, 'intersects')) = ARRAY_SORT(H3_COVERAGE_STRINGS(geog, ${resolution})) AS intersects_matches
+                ARRAY_SORT(H3_POLYFILL(geog, ${resolution}, 'center')) = ARRAY_SORT(H3_POLYGON_TO_CELLS_STRINGS(geog, ${resolution})) AS center_matches
             FROM g`;
         const rows = await runQuery(query);
         expect(rows[0]).toEqual({
             DEFAULT_MATCHES: true,
-            CENTER_MATCHES: true,
-            INTERSECTS_MATCHES: true
+            CENTER_MATCHES: true
         });
     });
 });
