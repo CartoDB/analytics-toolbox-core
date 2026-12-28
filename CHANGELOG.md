@@ -4,6 +4,10 @@ CARTO Analytics Toolbox Core.
 
 All notable commits to this project will be documented in this file.
 
+## 2026-12-28
+
+- ci: use GITHUB_TOKEN in the publish-release workflow (#664)
+
 ## 2026-11-23
 
 - fix(ora): pass the wallet password in the thin-mode connect (#660)
