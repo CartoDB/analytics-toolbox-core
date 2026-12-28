@@ -4,6 +4,10 @@ CARTO Analytics Toolbox Core for Snowflake.
 
 All notable commits to this project will be documented in this file.
 
+## [1.3.1] - 2026-12-28
+
+- fix(h3): send narrow polygons in H3_POLYFILL center mode straight to native H3 (#666)
+
 ## [1.3.0] - 2026-06-25
 
 - feat(h3,quadbin): add H3/QUADBIN_POLYFILL_TABLE procedures (#621)

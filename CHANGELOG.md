@@ -7,6 +7,8 @@ All notable commits to this project will be documented in this file.
 ## 2026-12-28
 
 - ci: use GITHUB_TOKEN in the publish-release workflow (#664)
+- fix(sf|h3): send narrow polygons in H3_POLYFILL center mode straight to native H3 (#666)
+- chore(pg|deps): bump sqlparse from 0.6.0 to 0.6.1 (#667)
 
 ## 2026-11-23
 
